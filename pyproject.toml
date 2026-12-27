@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clusterdash"
+version = "0.1.0"
+description = "ClusterDash / CLUSTXR — prototype: AI delivery-logistics cluster-formation and route-optimization engine on simulated order data"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+spatial = ["h3"]
+solver = ["ortools"]
+
+[project.scripts]
+clusterdash = "clusterdash.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clusterdash*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
